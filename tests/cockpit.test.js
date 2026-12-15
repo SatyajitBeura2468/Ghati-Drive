@@ -20,7 +20,7 @@ const body=gunzipSync(packed)
 const decoded=unpackCockpits(body.buffer.slice(body.byteOffset,body.byteOffset+body.byteLength))
 const {PI,sin,cos,hypot,abs,max,min}=Math
 const epsilon=(a,b,tol=.000001)=>assert(abs(a-b)<tol,'Expected '+b+', received '+a)
-const names=['Corsa 6S','Falco R','Strale 82']
+const names=['Taranga S6','Garuda R','Vajra 82']
 
 for(const [id,model] of decoded.entries()){
   test(names[id]+' uses finite indexed cabin geometry, complete control tags and a bounded triangle count',()=>{
@@ -85,7 +85,7 @@ function trimPoint(x,y,z,pitch,yaw,u,depth,h){
   return [x+u*cos(yaw)-t*sin(yaw),z+depth*sin(pitch)+h*cos(pitch),-(y+u*sin(yaw)+t*cos(yaw))]
 }
 
-test('The Strale fascia is a continuous veneered return across the passenger side',()=>{
+test('The Vajra fascia is a continuous veneered return across the passenger side',()=>{
   const {passenger}=lowerView(decoded[2])
   // A backwards winding here used to expose the underlying knee roll
   // even though the same geometry looked watertight in Blender.
@@ -97,7 +97,7 @@ test('The Strale fascia is a continuous veneered return across the passenger sid
   }
 })
 
-test('Falco vents retain clear outer lips and the tilt control beside the door shoulder',()=>{
+test('Garuda vents retain clear outer lips and the tilt control beside the door shoulder',()=>{
   const {driver}=lowerView(decoded[1])
   for(const [x,y,z,yaw] of [[-.633,.462,.777,.345],[-.036,.546,.789,-.213]]){
     const spot=(u,h,d)=>trimPoint(x,y,z,-.272,yaw,u,d,h)
@@ -169,7 +169,7 @@ function lowerView(model){
     right:lens(.292,1.099,.267,.53,.857)}
 }
 
-test('Corsa mirror sockets leave the full tweeter grille clear from the driver',()=>{
+test('Taranga mirror sockets leave the full tweeter grille clear from the driver',()=>{
   const {forward,glanceLeft,glanceRight}=lowerView(decoded[0])
   const t=.13,x=.815-.197*t-.056
   const y=.611-.601*t+.029*sin(PI*t)-.092,z=.831+.439*t+.009*sin(PI*t)-.031
@@ -222,7 +222,7 @@ test('Both seats have interior coverage, door pulls and a visible selector, and 
       for(const z of [-.26,-.236,-.212]){
         for(const x of [-.036,-.03]){
           const h=driver.look(x,.45123,z)
-          assert(h.point&&abs(h.point.y-.45123)<.0025,'Falco guard obscures a selector legend')
+          assert(h.point&&abs(h.point.y-.45123)<.0025,'Garuda guard obscures a selector legend')
         }
       }
     }
@@ -307,7 +307,7 @@ test('All pedals pivot through their full travel without passing through the hee
   }
 })
 
-test('The Strale shift rod passes through the physical H gate throughout upshifts and downshifts',()=>{
+test('The Vajra shift rod passes through the physical H gate throughout upshifts and downshifts',()=>{
   const {position:p,finish:f}=decoded[2].cabin.attributes
   let cap=0,base=1,radius=0,rodHeight=0
   for(let i=0;i<p.count;i++){
@@ -359,7 +359,7 @@ test('Mechanical needles follow rotor temperatures, engine speed and speed units
   epsilon(a.z,PI*(1.122+.756*842/1800))
   epsilon(a.w,PI*(1.122+.756*572/1800))
 })
-test('Each gauge hand is centred on its barrel, with the Corsa numerals clear of the swept tips',()=>{
+test('Each gauge hand is centred on its barrel, with the Taranga numerals clear of the swept tips',()=>{
   const geometry=[
     [[180,108,4],[480,158,3],[780,108,5]],
     [],
@@ -723,7 +723,7 @@ test('The rolled horn pad, enamel badge and key caps remain legible on a close s
   mat.dispose()
 })
 
-test('The whole Falco shift guide clears the suede from driver and close instrument positions',()=>{
+test('The whole Garuda shift guide clears the suede from driver and close instrument positions',()=>{
   const mat=new T.MeshBasicMaterial({side:T.DoubleSide})
   const ray=new T.Raycaster(),model=decoded[1]
   const wheel=new T.Mesh(model.wheel,mat)
@@ -782,7 +782,7 @@ test('Swept wiper hardware follows the curved glass and the leading edge matches
   }
 })
 
-test('Auxiliary gauges, all four Falco labels and navigation clear their mounts as the driver moves',()=>{
+test('Auxiliary gauges, all four Garuda labels and navigation clear their mounts as the driver moves',()=>{
   const mat=new T.MeshBasicMaterial({side:T.DoubleSide})
   const ray=new T.Raycaster()
   const eyes=[new T.Vector3(-.337,1.08,.166),new T.Vector3(-.353,1.13,.194)]
@@ -818,7 +818,7 @@ test('Auxiliary gauges, all four Falco labels and navigation clear their mounts 
         const target=new T.Vector3(...point)
         ray.set(eye,target.clone().sub(eye).normalize())
         const hit=ray.intersectObject(cabin,false)[0]
-        assert(!hit||hit.distance>eye.distanceTo(target)+.035,'Falco rail cuts the dash skyline')
+        assert(!hit||hit.distance>eye.distanceTo(target)+.035,'Garuda Rail cuts the dash skyline')
       }
       // Check the lowest vanes immediately over the navigation bezel.
       // Each blade now has a rolled nose. Probe the leading edge and
@@ -831,7 +831,7 @@ test('Auxiliary gauges, all four Falco labels and navigation clear their mounts 
         for(const eye of eyes){
           ray.set(eye,target.clone().sub(eye).normalize())
           const hit=ray.intersectObjects(opaque,false)[0]
-          assert(hit&&hit.point.distanceTo(target)<.001,'Blocked lower Falco vent at '+x)
+          assert(hit&&hit.point.distanceTo(target)<.001,'Blocked lower Garuda vent at '+x)
         }
       }
     }
@@ -1042,7 +1042,7 @@ test('Driver view keeps the road, gauge centres and live mirrors visible from th
       }
       for(const m of [24,25,21])visible(centre(m),m,'Display '+m)
       // The bottom of the tall centre stack used to fall below the frame
-      // at rest and the leftmost Strale pilot was behind the driver's glove.
+      // at rest and the leftmost Vajra pilot was behind the driver's glove.
       if(id===2)for(const m of [70,71,72,73])visible(centre(m),m,'Rocker lamp '+m)
       else for(let slot=33;slot<=37;slot++){
         const key=panelPoint(body,22,(slot%8+.5)/8,(7.5-Math.floor(slot/8))/8)
@@ -1090,7 +1090,7 @@ test('Cockpit integration follows car pose, actual units, telemetry, rain phase,
       if(id===0)assert(at('64%',180,221)&&at(left,780,221))
       if(id===1)assert(at(left+(imperial?' mi':' km'),140,257))
       assert(nums.labels.some(t=>t[0]==='ABS')&&nums.labels.some(t=>t[0]==='TCS'))
-      assert(nav.labels.some(t=>t[0]===(id===2?'TRIP':'San Luca')))
+      assert(nav.labels.some(t=>t[0]===(id===2?'TRIP':'Kalinga Gram')))
       assert.equal(controls.modelID.value,id)
       epsilon(controls.revs.value,state.rpm/state.maxRPM)
       epsilon(controls.driveLoad.value,.643)

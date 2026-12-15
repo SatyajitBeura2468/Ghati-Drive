@@ -1,4 +1,4 @@
-// STRADA • Gallerie del Passo Sera
+// GHATI DRIVE • Mahendragiri Tunnels
 // The artist file stores each tunnel against the same survey used for
 // driving. GAL1 encodes the unrolled (lateral, station, height) vertices
 // of those Blender meshes in millimetre-scale fixed point.
@@ -133,7 +133,7 @@ function unpackBlock(buffer,offset,span){
 
 export function readTunnelSurvey(buffer,materials=[]){
   const root=new T.Group()
-  root.name='Gallerie'
+  root.name='Tunnels'
   const view=new DataView(buffer)
   if(view.getUint32(0,true)!==0x314c4147)throw Error('Unsupported tunnel survey')
   const count=view.getUint32(4,true)
@@ -183,11 +183,11 @@ export async function loadTunnels(u){
     }),
     new T.TextureLoader().loadAsync(asset('./surface/tunnels.webp'))
   ])
-  atlas.name='Gallerie • architectural finishes and enamel signs'
+  atlas.name='Tunnels • architectural finishes and enamel signs'
   atlas.anisotropy=4
   const materials=tunnels.map(([a,b],i)=>new T.ShaderMaterial({
     name:'Galleria '+a,
-    uniforms:{...u,gallerie:{value:atlas},lampTint:{value:new T.Vector3(...tunnelLampColors[i])},lengthM:{value:b-a}},
+    uniforms:{...u,tunnels:{value:atlas},lampTint:{value:new T.Vector3(...tunnelLampColors[i])},lengthM:{value:b-a}},
     vertexShader:vertex,fragmentShader:common+fragment,
     side:T.DoubleSide
   }))
@@ -216,7 +216,7 @@ const vertex=/*glsl*/`
 
 
 const fragment=/*glsl*/`
-  uniform sampler2D gallerie, chip;
+  uniform sampler2D tunnels, chip;
   uniform vec3 lampTint, axes[6];
   uniform vec4 cars[6],crashLight;
   uniform float lengthM,lampsOn,brakePower,damp;
@@ -243,7 +243,7 @@ const fragment=/*glsl*/`
     }
     vec2 sheet=vec2(mod(cell,4.),3.-floor(cell*.25))*.25;
     vec2 uv=sheet+(p*496.+8.)/2048.;
-    return textureGrad(gallerie,uv,clamp(du,-.109,.109)*.2421875,clamp(dv,-.109,.109)*.2421875).rgb;
+    return textureGrad(tunnels,uv,clamp(du,-.109,.109)*.2421875,clamp(dv,-.109,.109)*.2421875).rgb;
   }
   vec3 relief(vec3 n,float h,float amp){
     vec3 dp=dFdx(P),dq=dFdy(P);

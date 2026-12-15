@@ -1,9 +1,9 @@
-"""Viaggio / Italian road traffic. Geometry only, distances in metres.
+"""Traffic Fleet / Eastern Ghats road traffic. Geometry only, distances in metres.
 
 From the project directory:
     blender -b --factory-startup --threads 1 --python-exit-code 1 --python art/viaggio.py
 
-The default build creates Viaggio.blend with poseable linked wheels and
+The default build creates TrafficFleet.blend with poseable linked wheels and
 the three game-ready STR1 packets. Add "-- dry" to verify topology, counts
 and packaging without writing any files. "-- 4 dry" isolates the crossover.
 "-- dry survey" checks trim seating and lamp exposure. "-- validate" reopens
@@ -30,10 +30,10 @@ DRY='dry' in ARGS
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 SCENE=bpy.context.scene
-SCENE.name='Viaggio · Carrozzeria'
+SCENE.name='Traffic Fleet · Carrozzeria'
 SCENE.unit_settings.system='METRIC'
 
-# Same nineteen STR1 surface tags as the Verona workshop and motor.js.
+# Same nineteen STR1 surface tags as the Kalinga Motors workshop and motor.js.
 BODY,GLASS,BLACK,DARK,SILVER,CHROME,RUBBER,RED,STOP,TAIL,LAMP,ENAMEL,BLUE,AMBER,WEAVE,ALLOY,BRAKE,STEEL,TRIM=range(19)
 FINISH=[
     ('Coach enamel',(.13,.25,.32),.75,.22),
@@ -1409,7 +1409,7 @@ def assembly(body,root,pressings,wheels):
 
 def build(index):
     global palette,batch
-    root=collection(SCENE.collection,'Viaggio '+NAMES[index])
+    root=collection(SCENE.collection,'Traffic Fleet '+NAMES[index])
     root.color_tag=('COLOR_05','COLOR_02','COLOR_03')[index]
     palette=finishes(index)
     batch=pressings=collection(root,NAMES[index]+'  /  Body')
@@ -1430,8 +1430,8 @@ def build(index):
     return data
 
 def workshop():
-    guide=bpy.data.texts.new('Viaggio · Scene guide')
-    guide.write("""VIAGGIO   /   CARROZZERIA
+    guide=bpy.data.texts.new('Traffic Fleet · Scene guide')
+    guide.write("""TRAFFIC FLEET / VEHICLES
 
 Livia Turismo   /   A long-roof sports estate with a glazed roof.
 Rocca Q4        /   A high-clearance alpine crossover with a cargo rack.
@@ -1461,7 +1461,7 @@ art/viaggio.py and run the Blender command given at the top of the script.
     SCENE.render.threads_mode='FIXED'
     SCENE.render.threads=1
     bpy.context.view_layer.update()
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art'/'Viaggio.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art'/'TrafficFleet.blend'),compress=True)
 
 def main():
     variants=sorted({int(a)-3 for a in ARGS if a.isdigit()}) or [0,1,2]
@@ -1495,12 +1495,12 @@ def steering_clearance(name,skin,hub,axle,scale,wheel,triangles):
 def validate():
     """Reopen the authored workshop, then compare its vertices to the STR1 files."""
     from mathutils.kdtree import KDTree
-    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'art'/'Viaggio.blend'),load_ui=False,use_scripts=False)
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'art'/'TrafficFleet.blend'),load_ui=False,use_scripts=False)
     bpy.context.view_layer.update()
     assert not bpy.data.libraries
     assert len(bpy.context.scene.collection.children)==3
     assert not bpy.data.cameras
-    assert 'Viaggio · Scene guide' in bpy.data.texts
+    assert 'Traffic Fleet · Scene guide' in bpy.data.texts
     def reference(buf,start):
         n,k=struct.unpack_from('<II',buf,start)
         v=np.frombuffer(buf,dtype='<i2',offset=start+8,count=n*8).reshape(n,8)
@@ -1518,7 +1518,7 @@ def validate():
         assert error<.00008,error
         return round(error*1000,4)
     for i,name in enumerate(NAMES):
-        group=bpy.data.collections['Viaggio '+name]
+        group=bpy.data.collections['Traffic Fleet '+name]
         base=bpy.data.objects[group.name]
         assert len(group.children)==5
         raw=(ROOT/'public'/'models'/base['Game model']).read_bytes()

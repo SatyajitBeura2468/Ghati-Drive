@@ -1,4 +1,4 @@
-"""STRADA / case di lago — handmade architectural kit and streetside props.
+"""GHATI DRIVE / lakeside houses — handmade architectural kit and streetside props.
 
 Build the procedural tile atlas first, then model in Blender:
     python art/villages.py --atlas
@@ -26,7 +26,7 @@ SIGNS = [
     ('PANIFICIO','FORNO DI SERA', '#633923', '#f7d99d'),
     ('ARTIGIANALE','GELATERIA', '#ede4c2', '#326359'),
     ('BOTTEGA','BELVEDERE', '#2d463b', '#e7d29a'),
-    ('LAGO DI SERA','ALBERGO', '#6e3228', '#eddcb0'),
+    ('CHITRADHARA LAKE','ALBERGO', '#6e3228', '#eddcb0'),
     ('FIORI E PIANTE','FLORA', '#e5cdb1', '#6d4231'),
     ('TRATTORIA','DUE PINI', '#27524e', '#e8d396'),
     ('OFFICINA','MOTORE', '#293d4b', '#ebe0be'),
@@ -37,7 +37,7 @@ SIGNS = [
     ('RIFUGIO','STELLA', '#384839', '#ffedce'),
     ('GASTRONOMIA','ALIMENTARI', '#beae82', '#574438'),
     ('HOTEL','LA ROCCA', '#244247', '#efd38c'),
-    ('CARTOLERIA','SAN LUCA', '#c4b598', '#524134'),
+    ('CARTOLERIA','KALINGA GRAM', '#c4b598', '#524134'),
     ('BICICLETTE','CICLI ALPI', '#203a3e', '#e7d2af'),
 ]
 PLASTER, STONE, LIMESTONE, COBBLES, COPPI, SLATE, WOOD, IRON = range(8)
@@ -412,7 +412,7 @@ def previews():
     im=bpy.data.images.load(str(SURFACE))
     im.pack()
     im.alpha_mode='CHANNEL_PACKED'
-    m=bpy.data.materials.new('Lago di Sera / stucco, stone, tile and wood')
+    m=bpy.data.materials.new('Chitradhara Lake / stucco, stone, tile and wood')
     if m.node_tree is None:m.use_nodes=True
     nodes=m.node_tree.nodes
     link=m.node_tree.links.new

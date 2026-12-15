@@ -1,4 +1,4 @@
-"""STRADA / Segnali. Six families of die-formed reflective road signs.
+"""GHATI DRIVE / Road signs. Six families of die-formed reflective road signs.
 Run with Blender 5.2 in background, using factory defaults and one thread.
 Builds editable sheet metal, mounting clamps and posts, then exports local
 meshes for use by the browser's synchronous road worker. No camera or render.
@@ -10,7 +10,7 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
-sc.name='Segnali / Passo Sera'
+sc.name='Road signs / Mahendragiri Run'
 sc.unit_settings.system='METRIC'
 sc.unit_settings.length_unit='MILLIMETERS'
 swatches=[
@@ -152,5 +152,5 @@ cylinder('Foot / collar',0,.1,.154,.041,.028,4)
 cylinder('Foot / through-pin',0,.1,.067,.011,.141,5,6,True)
 export('base',.121,.168)
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art/Segnali.blend'),compress=True)
-(ROOT/'src/sign-kits.js').write_text('// Generated from art/Segnali.blend by art/segni.py. Local integer units = 0.1 mm.\nexport const kits='+json.dumps(data,separators=(',',':'))+'\n',encoding='utf8')
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art/Road signs.blend'),compress=True)
+(ROOT/'src/sign-kits.js').write_text('// Generated from art/Road signs.blend by art/segni.py. Local integer units = 0.1 mm.\nexport const kits='+json.dumps(data,separators=(',',':'))+'\n',encoding='utf8')

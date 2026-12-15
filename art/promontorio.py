@@ -1,4 +1,4 @@
-"""Promontorio di San Lupo. Original geological and architectural study for Lago di Sera.
+"""Neelachal Coast Headland. Original geological and architectural study for Chitradhara Lake.
 
 Blender axes are east, north, up. Dimensions are metres. Run headless in Blender
 to author both the .blend file and the matching compressed LAGO tile. --plan and
@@ -1456,10 +1456,10 @@ def author(verts,tris):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
     scene=bpy.context.scene
-    scene.name='Promontorio di San Lupo'
+    scene.name='Neelachal Coast Headland'
     scene.unit_settings.system='METRIC'
     scene.unit_settings.length_unit='METERS'
-    scene['Survey']='East, north, elevation. One Blender unit equals one metre above Lago di Sera.'
+    scene['Survey']='East, north, elevation. One Blender unit equals one metre above Chitradhara Lake.'
     scene['LAGO tile origin']=TILE
     scene['LAGO triangles']=tris
     scene['LAGO vertices']=verts

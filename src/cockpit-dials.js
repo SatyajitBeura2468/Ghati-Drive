@@ -160,7 +160,7 @@ function engravings(){
   const c=sheet(768*density,768*density)
   c.scale(density,density)
   const codes=[
-    'VERONA','6 S','FALCO  R','STRALE  82','AIRBAG','↔','◒','PIT',
+    'KALINGA','S6','GARUDA R','VAJRA 82','AIRBAG','↔','◒','PIT',
     'RS','TC','ABS','M','SPORT','+','–','◉',
     '≡','LIM','‹','›','SET','RES','◈','TEL',
     'SRC','OK','‹','›','−','+','◁','−',
@@ -259,7 +259,7 @@ function lamps(c,s,id,headlights){
   if(beam)headlamp(race?718:751,y)
   if(service)warning(race?779:804,y,code,red,54)
 }
-function corsaPlate(c,imperial,limit){
+function tarangaPlate(c,imperial,limit){
   c.fillStyle='#070809';c.fillRect(0,0,960,360)
   graduations(c,480,180,158,8,8,5,limit/8000,white)
   graduations(c,180,180,108,imperial?180:300,imperial?9:10,5,0,white)
@@ -271,7 +271,7 @@ function corsaPlate(c,imperial,limit){
   label(c,'F ×100°'+(imperial?'F':'C'),780,152,14,steel,450)
   label(c,imperial?'MI TO GO':'KM TO GO',780,249,14,steel,450)
 }
-function corsa(c,s,v,g,leftDist,headlights){
+function taranga(c,s,v,g,leftDist,headlights){
   const load=clamp(s.driveLoad??s.throttle??0,0,1)
   const hot=s.rpm>s.maxRPM*.92
   label(c,round(load*100)+'%',180,221,26,white,485,'center','',70)
@@ -340,7 +340,7 @@ function sectorRibbon(c,s){
   arc(c,x,y,8.5,0,TAU,'#100d0b',0,true)
   arc(c,x,y,5.6,0,TAU,red,0,true)
 }
-function falco(c,s,v,g,leftDist,imperial,headlights){
+function garuda(c,s,v,g,leftDist,imperial,headlights){
   const p=clamp(s.rpm/9000,0,1),hot=s.rpm/s.maxRPM>.927
   const stop=revStart+revSpan*p
   const tone=hot?red:white
@@ -359,7 +359,7 @@ function falco(c,s,v,g,leftDist,imperial,headlights){
   lamps(c,s,1,headlights)
 }
 const amber='#ebd9b8'
-function stralePlate(c,imperial,limit){
+function vajraPlate(c,imperial,limit){
   c.fillStyle='#0c0c0b';c.fillRect(0,0,960,360)
   graduations(c,329,180,137,imperial?180:300,imperial?9:10,5,0,amber,true)
   graduations(c,631,180,137,8,8,5,limit/8000,amber,true)
@@ -374,7 +374,7 @@ function stralePlate(c,imperial,limit){
     box(c,x-width*.5,237,width,38,'#090a09',2.1)
   }
 }
-function strale(c,s,v,g,headlights){
+function vajra(c,s,v,g,headlights){
   label(c,v,329,260,32,amber,462)
   label(c,g,631,260,34,amber,485)
   lamps(c,s,2,headlights)
@@ -524,7 +524,7 @@ export function makeInstruments(atlas=null){
     const reset=previous!==id||units!==imperial||t<lastTime||Math.abs(lastD-s.d)>20
     if(reset){
       previous=id;units=imperial
-      ;[corsaPlate,trackPlate,stralePlate][id](base,imperial,s.maxRPM)
+      ;[tarangaPlate,trackPlate,vajraPlate][id](base,imperial,s.maxRPM)
     }
     const beam=headlights>.12
     if(reset||t-lastTime>=.032||s.gear!==lastGear||beam!==lastBeam){
@@ -532,9 +532,9 @@ export function makeInstruments(atlas=null){
       const g=s.gear<0?'R':s.gear||'N'
       const remaining=max(0,LENGTH-s.d)*.001*distanceUnit(imperial)
       live.drawImage(base.canvas,0,0)
-      if(id===0)corsa(live,s,v,g,remaining,headlights)
-      else if(id===1)falco(live,s,v,g,remaining,imperial,headlights)
-      else strale(live,s,v,g,headlights)
+      if(id===0)taranga(live,s,v,g,remaining,headlights)
+      else if(id===1)garuda(live,s,v,g,remaining,imperial,headlights)
+      else vajra(live,s,v,g,headlights)
       dials.needsUpdate=true
       lastTime=t
       lastD=s.d

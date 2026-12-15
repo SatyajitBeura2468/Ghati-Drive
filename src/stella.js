@@ -1,4 +1,4 @@
-// Punta Stella • final approach, lookout and rotating Fresnel lantern.
+// Udaya Point • final approach, lookout and rotating Fresnel lantern.
 // The meshes and hand-drawn atlas are built by art/stella.py in Blender.
 import * as T from 'three'
 import {asset,binary} from './asset.js'
@@ -13,7 +13,7 @@ const ROTATION_RATE=2*Math.PI/10.8
 function decodeSite(buffer){
   const words=new DataView(buffer),decode=new TextDecoder()
   const bytes=new Uint8Array(buffer),normal=new Int8Array(buffer),shorts=new Int16Array(buffer)
-  if(decode.decode(bytes.subarray(0,4))!=='STL1')throw new Error('Unsupported Punta Stella mesh')
+  if(decode.decode(bytes.subarray(0,4))!=='STL1')throw new Error('Unsupported Udaya Point mesh')
   const count=words.getUint32(4,true)
   const pivot=new T.Vector3(words.getFloat32(8,true),words.getFloat32(16,true),-words.getFloat32(12,true))
   const batches=[]
@@ -295,14 +295,14 @@ export async function loadStella(u){
   const [atlas,data]=await Promise.all([
     new T.TextureLoader().loadAsync(asset('./surface/stella.webp')),
     binary('./models/stella.bin').then(response=>{
-      if(!response.ok)throw new Error('Punta Stella geometry missing')
+      if(!response.ok)throw new Error('Udaya Point geometry missing')
       return response.arrayBuffer()
     })
   ])
   const {pivot,batches,paving}=decodeSite(data)
-  atlas.name='Punta Stella';atlas.anisotropy=4
+  atlas.name='Udaya Point';atlas.anisotropy=4
   const root=new T.Group(),near=new T.Group(),far=new T.Group(),rotor=new T.Group()
-  root.name='Belvedere di Punta Stella'
+  root.name='Belvedere di Udaya Point'
   root.position.copy(roadPoint(FINISH))
   root.rotation.y=-heading(FINISH)
   root.add(near,far)

@@ -18,7 +18,7 @@ const models=await workshop(),local=models.slice(3)
 const packet=i=>readFile(new URL('../public/models/'+i+'-lite.car',import.meta.url))
 const near=(x,y,tol)=>assert.ok(Math.abs(x-y)<tol,x+' differs from '+y)
 
-test('Each Viaggio pack keeps the matching chassis header, unique mesh, name and traffic budget',async()=>{
+test('Each traffic fleet pack keeps the matching chassis header, unique mesh, name and traffic budget',async()=>{
   assert.equal(local.length,3)
   for(const [id,m] of local.entries()){
     const src=models[id],bytes=await packet(id+3),donor=await packet(id)

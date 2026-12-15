@@ -14,8 +14,8 @@ const sets=[
     'pietra','porto','rami','sottobosco','stella'].map(n=>n+'.bin')],
   ['settlements',['villages.bin']],
   ['shores',['riva.bin']],
-  ['falco',['1.car']],
-  ['strale',['2.car']]
+  ['garuda',['1.car']],
+  ['vajra',['2.car']]
 ]
 export async function buildPacks(root){
   const files={},groups=[],content=new Map(),hints=[]
@@ -38,11 +38,11 @@ export async function buildPacks(root){
     groups.push(['./'+file,data.length,paths.length])
     total+=data.length
     transfers+=z.length
-    if(id!=='falco'&&id!=='strale')hints.push(file)
+    if(id!=='garuda'&&id!=='vajra')hints.push(file)
   }
   const manifest={files,groups}
   const markup=[
-    '<script type="application/json" id="strada-packs">'+JSON.stringify(manifest)+'</script>',
+    '<script type="application/json" id="ghati drive-packs">'+JSON.stringify(manifest)+'</script>',
     ...[...hints,'models/cockpit.bin','models/tunnels.bin','models/bridges.bin','models/lago.bin'].map(name=>
       '<link rel="preload" href="./'+name+'" as="fetch" crossorigin="anonymous" fetchpriority="low">')
   ]

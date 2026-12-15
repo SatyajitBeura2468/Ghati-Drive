@@ -13,7 +13,7 @@ $env:REEL=$Reel
 $env:FILM_SAMPLES="$Samples"
 $env:FRAME_REST='0.404'
 $base='temp/film/'+$Reel
-$hash=(Get-FileHash -LiteralPath 'temp/candidate/Strada.html').Hash
+$hash=(Get-FileHash -LiteralPath 'temp/candidate/GhatiDrive.html').Hash
 $stamp=$null
 foreach ($shot in $Shots){
   if ($shot -notmatch '^[a-z]+$'){throw 'Invalid camera name'}
@@ -41,7 +41,7 @@ foreach ($shot in $Shots){
       Start-Sleep -Seconds 20
     }
   } while ($busy)
-  if ((Get-FileHash -LiteralPath 'temp/candidate/Strada.html').Hash -ne $hash){throw 'Game revision changed'}
+  if ((Get-FileHash -LiteralPath 'temp/candidate/GhatiDrive.html').Hash -ne $hash){throw 'Game revision changed'}
   Write-Output "$(Get-Date -Format 'HH:mm:ss') Starting $shot"
   node tools/trailer.mjs render $shot
   if ($LASTEXITCODE -ne 0){ throw "Capture failed at $shot" }

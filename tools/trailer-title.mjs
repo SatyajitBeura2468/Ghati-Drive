@@ -4,7 +4,7 @@ import {chromium} from 'playwright'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {directory} from './trailer-common.mjs'
-const target=directory(process.argv[2]||'treMotori')
+const target=directory(process.argv[2]||'threeCars')
 const wordmark=readFileSync('brand/wordmark.svg','utf8').replace('currentColor','#fffcf5')
 const type=readFileSync('src/instrument-type.js','utf8').replaceAll('export function','function')
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu','--mute-audio','--no-default-browser-check']})
@@ -20,7 +20,7 @@ try{
     await image.decode()
     c.scale(s,s)
     c.drawImage(image,47.25,18,625.5,72)
-    const cap='PASSO SERA',tracking=98,dy=22
+    const cap='MAHENDRAGIRI RUN',tracking=98,dy=22
     const width=measureLegend(cap,tracking)*dy/100
     c.save()
     c.translate(360-width*.5,135)

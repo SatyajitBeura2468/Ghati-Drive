@@ -25,7 +25,7 @@ try{
     if(m.type()==='warning')result.warnings.push(m.text().slice(0,360))
   })
   page.on('pageerror',m=>{result.errors.push(String(m));console.error(String(m).slice(0,240))})
-  const url=pathToFileURL(path.resolve(process.env.CANDIDATE?'temp/candidate/Strada.html':'play/Strada.html'))
+  const url=pathToFileURL(path.resolve(process.env.CANDIDATE?'temp/candidate/GhatiDrive.html':'play/GhatiDrive.html'))
   url.searchParams.set('diagnostics','1')
   if(process.env.GL_CHECK){
     await page.addInitScript(()=>{
@@ -50,18 +50,18 @@ try{
   if(process.env.TRACE_BOOT){
     result.trace=[]
     page.on('console',m=>{
-      if(!m.text().startsWith('strada-timing '))return
+      if(!m.text().startsWith('ghati drive-timing '))return
       result.trace.push(JSON.parse(m.text().slice(14)))
     })
     await page.addInitScript(()=>{
-      window.__stradaBootTrace=(...args)=>console.debug('strada-timing '+JSON.stringify([Math.round(performance.now()),...args]))
-      document.addEventListener('DOMContentLoaded',()=>window.__stradaBootTrace('document'))
+      window.__ghati driveBootTrace=(...args)=>console.debug('ghati drive-timing '+JSON.stringify([Math.round(performance.now()),...args]))
+      document.addEventListener('DOMContentLoaded',()=>window.__ghati driveBootTrace('document'))
       const listener=new MutationObserver(()=>{
         if(document.querySelector('#loadMessage')){
           listener.disconnect()
           const label=document.getElementById('loadMessage')
-          new MutationObserver(()=>window.__stradaBootTrace('phase',label.textContent)).observe(label,{childList:true})
-          window.__stradaBootTrace('phase',label.textContent)
+          new MutationObserver(()=>window.__ghati driveBootTrace('phase',label.textContent)).observe(label,{childList:true})
+          window.__ghati driveBootTrace('phase',label.textContent)
         }
       })
       listener.observe(document,{subtree:true,childList:true})
@@ -73,7 +73,7 @@ try{
   Object.assign(result,await page.evaluate(()=>{
     const gl=game.r.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info')
     app.saving=true
-    return {gpu:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'Unknown',startup:Math.round(performance.now()),files:Object.keys(window.__stradaFiles).length,
+    return {gpu:info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'Unknown',startup:Math.round(performance.now()),files:Object.keys(window.__ghati driveFiles).length,
       deformationWorker:!!game.crashes?.jobs?.worker, programs:game.r.info.programs.length}
   }))
   if(process.env.GL_CHECK){
@@ -258,7 +258,7 @@ try{
           }
         }finally{app.saving=true}
         await freezeShot(n)
-        const hands=g.cockpit.root.getObjectByName('Verona | racing gloves')
+        const hands=g.cockpit.root.getObjectByName('Kalinga Motors | racing gloves')
         return [m.page?m.orbit?.seat??0:-1,g.cockpit.root.visible,g.car.visible,g.camera.near,hands.visible,m.orbit?.aperture,m.orbit?.focus]
       },{keys,n})
       assert.equal(camera[0],seat)
@@ -285,7 +285,7 @@ try{
     await download.saveAs(png)
     const data=await readFile(png)
     assert.equal(data.readUint32BE(0),0x89504e47)
-    assert.match(download.suggestedFilename(),/^Strada - Lago di Sera - \d+\.png$/i)
+    assert.match(download.suggestedFilename(),/^GHATI DRIVE - Chitradhara Lake - \d+\.png$/i)
     result.export=[data.readUInt32BE(16),data.readUInt32BE(20),data.length]
     assert(result.export[0]*result.export[1]>=2070000)
     console.log('Saved',result.export)
@@ -295,7 +295,7 @@ try{
     await update('lookBack',-1,['KeyP','lookBack'],4)
     await update('return',-1,['return'],6)
   }else if(scenario==='console'){
-    for(const [car,id] of ['corsa','falco','strale'].entries()){
+    for(const [car,id] of ['taranga','garuda','vajra'].entries()){
       if(process.env.MODEL!=null&&Number(process.env.MODEL)!==car)continue
       await setup({car,camera:4,d:23.61,motion:83,weather:+process.env.WEATHER||3,sky:1,off:true})
       for(const [name,x,y,z,pitch,azimuth,fov] of [
@@ -314,7 +314,7 @@ try{
       }
     }
   }else if(scenario==='interior'){
-    for(const [car,id] of ['corsa','falco','strale'].entries()){
+    for(const [car,id] of ['taranga','garuda','vajra'].entries()){
       if(process.env.MODEL!=null&&Number(process.env.MODEL)!==car)continue
       await setup({car,camera:4,d:23.61,motion:83,weather:+process.env.WEATHER||3,sky:1,off:true})
       for(const next of ['driver','passenger','wheel','selector','outside','left','right']){
@@ -340,7 +340,7 @@ try{
       await page.evaluate(()=>{game.look.update({look:0},.02,false,true)})
     }
   }else if(scenario==='trim'){
-    for(const [car,id] of ['corsa','falco','strale'].entries()){
+    for(const [car,id] of ['taranga','garuda','vajra'].entries()){
       await visit(id,{car,camera:4,d:23.61,motion:83,weather:3,sky:1,off:true})
       await page.evaluate(async car=>{
         const position=game.positionCamera
@@ -365,9 +365,9 @@ try{
   }else if(scenario==='review'){
     await visit('shore5230',{d:5230,car:1,camera:1,weather:1,off:true})
     await visit('shore5238',{d:5238,car:1,camera:1,weather:1,off:true})
-    await visit('corsa',{camera:4,d:170,motion:102})
-    await visit('falco',{camera:4,car:1,d:4046,motion:122})
-    await visit('strale',{camera:4,car:2,d:23928,sky:2,motion:98})
+    await visit('taranga',{camera:4,d:170,motion:102})
+    await visit('garuda',{camera:4,car:1,d:4046,motion:122})
+    await visit('vajra',{camera:4,car:2,d:23928,sky:2,motion:98})
     await visit('road',{d:0})
     await visit('brook',{d:5240,weather:1})
     await visit('reeds',{d:4090,car:1,camera:0,weather:1})
@@ -379,7 +379,7 @@ try{
       await page.evaluate(async({az,pitch,height,fov})=>freezeShot(5,{azimuth:az,radius:5.7,pitch,height,fov}),{az,pitch,height,fov})
       await shot(id)
     }
-    for(const [name,car,d,angle] of [['corsa',0,170,.134],['falco',1,4046,-.097],['strale',2,23926,-.182]]){
+    for(const [name,car,d,angle] of [['taranga',0,170,.134],['garuda',1,4046,-.097],['vajra',2,23926,-.182]]){
       await setup({d,car,camera:4,motion:72})
       await page.evaluate(async angle=>{
         state.steer=angle
@@ -491,8 +491,8 @@ try{
     }
   }else if(scenario==='seats'){
     await visit('touring',{camera:4,d:170,motion:102})
-    await visit('falco',{camera:4,car:1,d:4046,motion:122})
-    await visit('strale',{camera:4,car:2,d:23928,sky:2,motion:98})
+    await visit('garuda',{camera:4,car:1,d:4046,motion:122})
+    await visit('vajra',{camera:4,car:2,d:23928,sky:2,motion:98})
     await visit('pause',{d:22302,menu:'pause',sky:2})
     await visit('grid',{d:0,menu:'race'})
     await visit('race',{mode:'race'})
@@ -673,7 +673,7 @@ try{
     }
   }else if(scenario==='bodyDepth'){
     result.parity={}
-    for(const [name,d,car,camera] of [['corsa',13,0,0],['mark',23,1,1],['forest',5235,1,1],['strale',21550,2,0],['end',23939,0,1]]){
+    for(const [name,d,car,camera] of [['taranga',13,0,0],['mark',23,1,1],['forest',5235,1,1],['vajra',21550,2,0],['end',23939,0,1]]){
       await setup({d,car,camera,off:true,sky:1,weather:1,motion:102})
       const metrics=await page.evaluate(async()=>{
         const g=game,s=state
@@ -709,7 +709,7 @@ try{
       console.log(name,JSON.stringify(metrics))
     }
   }else if(scenario==='reconstruct'){
-    for(const [name,d,car,camera] of [['corsa',13,0,0],['falco',5235,1,1],['dash',246,1,4],['strale',21550,2,0]]){
+    for(const [name,d,car,camera] of [['taranga',13,0,0],['garuda',5235,1,1],['dash',246,1,4],['vajra',21550,2,0]]){
       await setup({d,car,camera,off:true,sky:1,weather:1,motion:102})
       for(const path of ['old','new','native']){
         const metrics=await page.evaluate(async({path,d})=>{

@@ -1,4 +1,4 @@
-// GHATI DRIVE · Mahendragiri Run   /   Tre motori
+// GHATI DRIVE · Mahendragiri Run   /   Three cars
 // The same Drive controller, suspension, collisions and road as the game.
 // No camera paths or controller inputs are installed in the playable build.
 import {Drive,TICK} from '../src/drive.js'

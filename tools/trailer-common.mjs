@@ -14,13 +14,13 @@ export const music={
   source:'https://www.nihilore.com/synthwave',
   license:'https://creativecommons.org/licenses/by/4.0/',
   line:'“A Dangerous Gravity” by Nihilore – CC BY 4.0',
-  changes:'A 40-second excerpt was edited, filtered, faded and mixed with driving and impact sounds.'
+  changes:'A 40-second excerpt was edited, filtered, faded and mixed with driving and impact sounds from Ghati Drive.'
 }
 export const credits=[music.line,music.source,music.license,music.changes].join('\n')
-export const title='Strada • Passo Sera — Tre motori'
-export const movie='Strada-40s.mp4'
+export const title='Ghati Drive • Mahendragiri Run — Three cars'
+export const movie='GhatiDrive-40s.mp4'
 export function audioSource(){
-  const file=resolve(process.env.STRADA_TRAILER_MUSIC||music.filename)
+  const file=resolve(process.env.GHATIDRIVE_TRAILER_MUSIC||music.filename)
   const checksum=createHash('sha256').update(readFileSync(file)).digest('hex')
   assert.equal(checksum,music.hash,'Expected original MP3 from '+music.source)
   return file

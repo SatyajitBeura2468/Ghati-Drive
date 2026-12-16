@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="media/ghati-route.svg" alt="Animated route through the six landscapes of Ghati Drive, an India-inspired 24 km Eastern Ghats journey" width="100%">
-  <p>
+<img src="media/ghati-drive-hero.jpg" alt="Ghati Drive — The Mahendragiri Run, a cinematic journey through India's Eastern Ghats" width="100%">  <p>
     <a href="https://ghati-drive.vercel.app/"><strong>PLAY THE LIVE BUILD</strong></a>
     &nbsp; · &nbsp; <a href="#the-route">Explore the route</a>
     &nbsp; · &nbsp; <a href="#development">Development</a>

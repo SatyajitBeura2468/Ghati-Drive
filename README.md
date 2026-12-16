@@ -1,5 +1,5 @@
 <div align="center">
- <img src="media/ghati-drive-hero.jpg" alt="Ghati Drive — The Mahendragiri Run, a cinematic journey through India's Eastern Ghats" width="100%">    <a href="https://ghati-drive.vercel.app/"><strong>PLAY THE LIVE BUILD</strong></a>
+ <img src="ghati-drive-hero.jpg" alt="Ghati Drive — The Mahendragiri Run, a cinematic journey through India's Eastern Ghats" width="100%">    <a href="https://ghati-drive.vercel.app/"><strong>PLAY THE LIVE BUILD</strong></a>
     &nbsp; · &nbsp; <a href="#the-route">Explore the route</a>
     &nbsp; · &nbsp; <a href="#development">Development</a>
     &nbsp; · &nbsp; <a href="FILMS.md">Film notes</a>

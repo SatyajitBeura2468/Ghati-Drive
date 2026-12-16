@@ -1,26 +1,32 @@
 <div align="center">
-  <img src="media/ghati-route.svg" alt="Animated schematic of the 24 km Mahendragiri Run through six regions, from Chitradhara Lake to Udaya Point" width="100%">
-  <p><a href="https://ghati-drive.vercel.app/"><strong>▶ PLAY THE LIVE BUILD</strong></a> &nbsp; · &nbsp; <a href="#first-drive">First drive</a> &nbsp; · &nbsp; <a href="#development">Development</a> &nbsp; · &nbsp; <a href="FILMS.md">Film notes</a></p>
+  <img src="media/ghati-route.svg" alt="Animated route through the six landscapes of Ghati Drive, an India-inspired 24 km Eastern Ghats journey" width="100%">
+  <p>
+    <a href="https://ghati-drive.vercel.app/"><strong>PLAY THE LIVE BUILD</strong></a>
+    &nbsp; · &nbsp; <a href="#the-route">Explore the route</a>
+    &nbsp; · &nbsp; <a href="#development">Development</a>
+    &nbsp; · &nbsp; <a href="FILMS.md">Film notes</a>
+  </p>
   <p>
     <a href="https://ghati-drive.vercel.app/"><img src="https://img.shields.io/badge/PLAY-LIVE%20BUILD-cb8849?style=for-the-badge" alt="Play the live build"></a>
     <img src="https://img.shields.io/badge/PLATFORM-WEBGL%202-263f38?style=for-the-badge" alt="WebGL 2">
+    <img src="https://img.shields.io/badge/ENGINE-THREE.JS-263f38?style=for-the-badge" alt="Three.js">
     <a href="LICENSE"><img src="https://img.shields.io/badge/LICENCE-MIT-263f38?style=for-the-badge" alt="MIT licence"></a>
   </p>
 </div>
 
-# Ghati Drive · Mahendragiri Run
+# Ghati Drive
 
-**Take the long way through the mountains.**
+### An Indian mountain-road experience. Built for the open web.
 
-Ghati Drive is a cinematic, browser-based driving experience set along an imagined 24 km stretch inspired by the Eastern Ghats. Start beside Chitradhara Lake, climb through forest and high country, then follow the road towards the coast and Udaya Point.
+Take a fictional 24 km journey inspired by the landscapes of India's Eastern Ghats. From quiet lakeside roads and dense forests to high mountain passes and the coast, **Ghati Drive** brings six distinct landscapes together in one continuous, cinematic drive.
 
-It is built around one continuous route, three individually tuned cars and the freedom to explore at your own pace. Drive for the scenery, chase a personal best, or line up against five simulated rivals. The road is yours.
+Choose one of three cars, explore without a clock, chase your own ghost, or take on five simulated rivals. The road is yours to discover.
 
-> **The experience at a glance:** 24 km of road · 6 regions · 3 cars · Free drive · Ghost time trial · Single-player road race
+> **24 km** · **6 landscapes** · **3 cars** · **3 drive modes** · **1 continuous route**
 
-## The road
+## The route
 
-The Mahendragiri Run unfolds across six connected regions. Each stretch has its own landscape, landmarks and character.
+The Mahendragiri Run is an imagined route, not a recreation of a real-world road. Its landscapes, names and atmosphere draw inspiration from eastern India's mountain country.
 
 | Distance | Region | Along the way |
 | --- | --- | --- |
@@ -31,21 +37,21 @@ The Mahendragiri Run unfolds across six connected regions. Each stretch has its 
 | 16–20 km | **Deomali Pass** | Cable cars, mountain roads and the observatory |
 | 20–24 km | **Neelachal Coast** | Clifftop villages and the final run to Udaya Point |
 
-Use the Route menu to revisit locations. A clean time trial always begins at the start line.
+Each region has its own visual character and landmarks. Use the Route menu to revisit locations; a clean time trial always begins at the start line.
 
 ## Choose your drive
 
-| Mode | What to expect |
+| Mode | The experience |
 | --- | --- |
-| **Free drive** | Explore the full route, discover its landmarks, change cars and use cruise control. There is no clock to chase. |
-| **Ghost time trial** | Run the point-to-point course against your saved personal-best ghost. Contact and recovery penalties count towards the result. |
-| **Road race** | Start from a six-car grid and race five simulated opponents. Choose **Club** or **Pro** difficulty. This is a single-player race. |
+| **Free Drive** | Explore the full route, discover landmarks, change cars and use cruise control. No clock, no pressure. |
+| **Ghost Time Trial** | Run the point-to-point course against your saved personal-best ghost. Contact and recovery penalties count towards the result. |
+| **Road Race** | Launch from a six-car grid and race five simulated opponents. Choose Club or Pro difficulty. This is a single-player race. |
 
-The opponent cars use the same core vehicle simulation as the player. Race pace responds to the road, grip, braking and traffic around each car.
+Opponent cars use the same core vehicle simulation as the player. Their pace responds to the road, grip, braking and traffic around them.
 
 ## The garage
 
-Three Kalinga Motors machines bring three different powertrains and driving personalities.
+Three Kalinga Motors machines bring three distinct powertrains and driving personalities.
 
 | Car | Powertrain | Character |
 | --- | --- | --- |
@@ -55,21 +61,21 @@ Three Kalinga Motors machines bring three different powertrains and driving pers
 
 Choose paint, wheels and trim for each car. Personalisation is saved separately per vehicle.
 
-## A road that reacts
+## A world that responds
 
 Ghati Drive is more than a car moving along a fixed track. Its world and vehicle systems respond continuously as the drive unfolds.
 
 - **Vehicle simulation:** A 120 Hz simulation step coordinates power delivery, gearbox, steering, braking, suspension, tyre contact and vehicle motion.
 - **Contact and damage:** Impacts can deform body panels, wear surfaces, damage glass and lamps, affect tyres and alter how the car behaves. Damage is an approximate real-time model, not a full engineering crash simulator.
-- **Changing conditions:** Choose Changing, After rain, Rain or Dry weather. Rain fronts, wet surfaces, standing water and road cover influence the drive.
-- **A responsive soundscape:** Real-time synthesized engine, road, tyre, traffic and weather sounds are shaped by the car and its surroundings, with separate in-cabin acoustics.
-- **A world with detail:** Forests, creeks, bridges, tunnels, villages, road furniture and mountain structures are arranged along the route, with the landscape streamed as you travel.
+- **Changing conditions:** Choose Changing, After Rain, Rain or Dry weather. Rain fronts, wet surfaces, standing water and road cover influence the drive.
+- **Responsive sound:** Real-time synthesized engine, road, tyre, traffic and weather sounds are shaped by the car and its surroundings, with separate in-cabin acoustics.
+- **A living landscape:** Forests, creeks, bridges, tunnels, villages, road furniture and mountain structures are arranged along the route, with the landscape streamed as you travel.
 
 ## Photo mode
 
 Pause the simulation and compose a shot with seven viewpoints: chase, three-quarter, nose, driver, passenger, steering-wheel and centre-console cameras.
 
-Drag to reframe. Use the mouse wheel or the plus/minus controls to zoom. Adjust aperture with **F**, set the focus target with **G**, then press **Enter** or choose **Save photo** to export a PNG.
+Drag to reframe. Use the mouse wheel or the plus/minus controls to zoom. Adjust aperture with **F**, set the focus target with **G**, then press **Enter** or choose **Save Photo** to export a PNG.
 
 ## First drive
 
@@ -89,7 +95,7 @@ Press **W** to set off. Press **Esc** to open the menu, where you can change car
 | **C** | Cycle camera views |
 | **Q** / **E** / **B** | Look left / right / behind |
 | **R** | Recover and repair |
-| **V** | Toggle cruise control in free drive |
+| **V** | Toggle cruise control in Free Drive |
 | **M** / **N** | Toggle sound / change music |
 | **H** / **F** | Toggle instruments / fullscreen |
 | **P** | Open or close Photo mode |
@@ -102,11 +108,22 @@ A standard gamepad is supported: the left stick steers, triggers accelerate and 
 - **Graphics:** Auto is the default. Low, Medium, High, X-High and Ultra presets are also available.
 - **Resolution:** Adaptive adjusts internal shading and selected rendering workloads while driving. Fixed keeps the selected preset's pixel budget and can be more demanding.
 - **Driving preferences:** Change speed units, gearbox, camera, audio, weather and other options from the Settings menu.
-- **Local saves:** Preferences, previous times and a free-drive bookmark are stored in the current browser profile. The live website and a locally opened portable file have separate browser saves.
+- **Local saves:** Preferences, previous times and a Free Drive bookmark are stored in the current browser profile. The live website and a locally opened portable file have separate browser saves.
 
 ## Development
 
-The project uses **Three.js**, **WebGL 2** and **Vite**. The source archive includes runtime code, editable Blender scenes, procedural geometry and sound scripts, tests and film tools. Generated builds, dependencies, temporary captures and external music files are not included.
+Ghati Drive is built with **Three.js**, **WebGL 2** and **Vite**. The source archive includes runtime code, editable Blender scenes, procedural geometry and sound scripts, tests and film tools. Generated builds, dependencies, temporary captures and external music files are not included.
+
+### Technology and creative tools
+
+| Area | Tools |
+| --- | --- |
+| Real-time 3D | Three.js 0.180.0, WebGL 2 |
+| Build and development | Vite 7, JavaScript modules, Node.js |
+| 3D modelling and scene authoring | Blender 5.2 |
+| AI-assisted development workflow | Astra 5.3 |
+
+The project builds on an open-source foundation originally developed by [Leonxlnx](https://github.com/Leonxlnx), which provided the starting point for the expanded Ghati Drive experience.
 
 ### Requirements
 
@@ -187,11 +204,7 @@ node tools/check-audio.mjs --quick
 
 The 40-second trailer features all three cars, race cameras, a staged guardrail impact driven by the collision solver, the mountain pass and the coastal road. The revised 30-second car cut has its own soundtrack. See [Film workflow](FILMS.md) for reproduction instructions and the required music credits. Include the relevant track credit and links when sharing either film.
 
-## Credits and licence
-
-The original open-source foundation was created by [Leonxlnx](https://github.com/Leonxlnx); we appreciate the engineering groundwork, and retain the original authorship, copyright notices and MIT licence terms.
-
-A nod to **Astra 5.3** for its assistance with exploration, code reasoning and iterative refinement throughout the development workflow.
+## Licence and third-party notices
 
 The game code, project-authored assets, procedural generators and Blender scenes are released under the [MIT licence](LICENSE). The two separately licensed film tracks are not bundled; see [FILMS.md](FILMS.md) for their individual terms and credits.
 

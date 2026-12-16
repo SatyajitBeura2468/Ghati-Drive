@@ -1,94 +1,202 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
-  <title id="title">Ghati Drive — Mahendragiri Run</title>
-  <desc id="desc">An animated schematic route across six regions and twenty-four kilometres, with a moving route marker.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title desc">
+  <title id="title">Ghati Drive — The Mahendragiri Run</title>
+  <desc id="desc">An animated, cinematic route illustration showing a car travelling through six India-inspired mountain landscapes along a fictional 24 kilometre route.</desc>
+
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a1314"/>
-      <stop offset="1" stop-color="#142321"/>
+      <stop offset="0" stop-color="#0a1114"/>
+      <stop offset=".55" stop-color="#101c1c"/>
+      <stop offset="1" stop-color="#142722"/>
     </linearGradient>
-    <radialGradient id="haze">
-      <stop offset="0" stop-color="#d99a59" stop-opacity=".25"/>
-      <stop offset="1" stop-color="#d99a59" stop-opacity="0"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#182a29" stop-opacity=".62"/>
+      <stop offset=".5" stop-color="#152321" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#081312" stop-opacity=".46"/>
+    </linearGradient>
+    <radialGradient id="amberHaze">
+      <stop offset="0" stop-color="#e8a35f" stop-opacity=".28"/>
+      <stop offset=".42" stop-color="#c9854d" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#c9854d" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="tealHaze">
+      <stop offset="0" stop-color="#72a99a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#72a99a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="roadGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2b873" stop-opacity=".1"/>
+      <stop offset=".48" stop-color="#f2b873"/>
+      <stop offset="1" stop-color="#f2b873" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe0ad"/>
+      <stop offset=".45" stop-color="#e2a05e"/>
+      <stop offset="1" stop-color="#a75e36"/>
+    </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#d9e4d8" stroke-opacity=".055" stroke-width="1"/>
+      <path d="M48 0H0V48" fill="none" stroke="#d5e0d4" stroke-opacity=".045" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="#d5e0d4" fill-opacity=".09"/>
     </pattern>
-    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+    <pattern id="contours" width="280" height="170" patternUnits="userSpaceOnUse">
+      <path d="M-20 132C35 82 74 78 122 98S212 145 300 84M-20 151C38 103 77 99 127 119S215 165 300 104M-20 112C30 62 71 57 117 78S204 125 300 64" fill="none" stroke="#b8c7b8" stroke-opacity=".075" stroke-width="1.3"/>
+    </pattern>
+    <filter id="softGlow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="13" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <path id="route" d="M82 520 C112 500 136 476 162 468 S211 485 242 484 S300 427 330 410 S394 444 420 444 S480 380 512 370 S580 394 610 394 S670 328 700 320 S772 348 802 348 S869 280 898 276 S972 295 1000 295 S1076 225 1106 220 S1180 245 1210 245 S1310 185 1350 176"/>
+    <filter id="smallGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="landscapeClip">
+      <rect x="0" y="300" width="1600" height="470"/>
+    </clipPath>
+
+    <path id="route" d="M108 660 C160 622 194 584 245 592 S334 672 393 635 S474 528 526 520 S614 578 665 548 S737 454 790 448 S880 502 930 468 S1004 370 1058 362 S1147 423 1197 390 S1282 300 1338 292 S1422 332 1492 267"/>
   </defs>
 
-  <rect width="1440" height="810" fill="url(#bg)"/>
-  <rect width="1440" height="810" fill="url(#grid)"/>
-  <circle cx="1080" cy="170" r="310" fill="url(#haze)"/>
+  <!-- Canvas and atmosphere -->
+  <rect width="1600" height="960" fill="url(#bg)"/>
+  <rect width="1600" height="960" fill="url(#grid)"/>
+  <rect width="1600" height="960" fill="url(#sky)"/>
+  <ellipse cx="1180" cy="240" rx="460" ry="310" fill="url(#amberHaze)">
+    <animate attributeName="opacity" values=".72;1;.72" dur="9s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="330" cy="410" rx="500" ry="300" fill="url(#tealHaze)">
+    <animate attributeName="opacity" values=".6;.95;.6" dur="13s" repeatCount="indefinite"/>
+  </ellipse>
 
-  <g opacity=".95">
-    <path d="M-50 420 80 330 185 390 310 266 430 378 560 255 660 365 790 238 920 360 1040 250 1150 345 1280 225 1460 360V810H-50Z" fill="#223832"/>
-    <path d="m-50 500 160-115 110 90 140-125 135 120 140-135 135 120 130-123 145 116 150-123 130 105 135-75v460H-50Z" fill="#172b28"/>
-    <path d="m-50 585 150-95 120 55 145-85 135 98 150-108 140 110 150-110 140 95 145-115 160 95v280H-50Z" fill="#0e1f1e"/>
-    <path d="m80 330 105 60 125-124 120 112M560 255l100 110 130-127 130 122M1040 250l110 95 130-120 180 135" fill="none" stroke="#b7ad88" stroke-opacity=".18" stroke-width="3"/>
+  <g fill="#e5c99e" opacity=".5">
+    <circle cx="420" cy="316" r="1.5"><animate attributeName="opacity" values=".18;.72;.18" dur="4.6s" repeatCount="indefinite"/></circle>
+    <circle cx="690" cy="286" r="1.2"><animate attributeName="opacity" values=".2;.6;.2" dur="5.8s" repeatCount="indefinite"/></circle>
+    <circle cx="1010" cy="316" r="1.6"><animate attributeName="opacity" values=".16;.65;.16" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="1390" cy="400" r="1.2"><animate attributeName="opacity" values=".15;.62;.15" dur="6.1s" repeatCount="indefinite"/></circle>
   </g>
 
+  <!-- Distant ridgelines: deliberately slow parallax -->
+  <g clip-path="url(#landscapeClip)">
+    <g opacity=".92">
+      <path d="M-80 570 95 438 220 520 370 355 505 490 680 330 820 472 980 326 1125 468 1298 342 1450 474 1660 332V820H-80Z" fill="#1b302d">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="18s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-80 630 100 500 255 590 405 446 565 587 710 430 865 573 1020 425 1175 565 1340 438 1500 565 1660 470V830H-80Z" fill="#172925">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 8;0 0" dur="23s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-80 700 95 590 250 674 415 555 575 682 735 552 900 684 1060 558 1235 680 1400 562 1660 690V850H-80Z" fill="#10211f"/>
+    </g>
+    <rect x="0" y="330" width="1600" height="450" fill="url(#contours)" opacity=".8"/>
+    <g fill="none" stroke="#b5c3aa" stroke-opacity=".16" stroke-width="2">
+      <path d="M95 438 220 520 370 355 505 490M680 330 820 472 980 326 1125 468M1298 342 1450 474 1660 332"/>
+      <path d="M100 500 255 590 405 446 565 587M710 430 865 573 1020 425 1175 565M1340 438 1500 565"/>
+    </g>
+  </g>
+
+  <!-- Route: layered asphalt, shoulders, lane markings and moving light -->
   <g>
-    <use href="#route" fill="none" stroke="#050b0b" stroke-opacity=".75" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-    <use href="#route" fill="none" stroke="#46554c" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
-    <use href="#route" fill="none" stroke="#25332f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-    <use href="#route" fill="none" stroke="#c0b38f" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
-    <use href="#route" fill="none" stroke="#edcf9c" stroke-opacity=".56" stroke-width="2" stroke-dasharray="16 18" stroke-linecap="round"/>
-    <use href="#route" fill="none" stroke="#f4b66f" stroke-width="5" stroke-linecap="round" pathLength="1600" stroke-dasharray="1600 1600" stroke-dashoffset="1600" filter="url(#glow)">
-      <animate attributeName="stroke-dashoffset" from="1600" to="0" dur="9s" repeatCount="indefinite"/>
+    <use xlink:href="#route" fill="none" stroke="#050b0b" stroke-opacity=".82" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+    <use xlink:href="#route" fill="none" stroke="#6c796e" stroke-opacity=".42" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+    <use xlink:href="#route" fill="none" stroke="#273630" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <use xlink:href="#route" fill="none" stroke="#aab39c" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+    <use xlink:href="#route" fill="none" stroke="#d3c5a0" stroke-opacity=".72" stroke-width="2.6" stroke-dasharray="17 22" stroke-linecap="round">
+      <animate attributeName="stroke-dashoffset" from="0" to="-156" dur="3.2s" repeatCount="indefinite"/>
+    </use>
+    <use xlink:href="#route" fill="none" stroke="url(#roadGlow)" stroke-width="7" stroke-linecap="round" stroke-dasharray="88 912" pathLength="1000" opacity=".88" filter="url(#smallGlow)">
+      <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="14s" repeatCount="indefinite"/>
     </use>
   </g>
 
-  <g font-family="Arial, Helvetica, sans-serif">
-    <rect x="58" y="54" width="262" height="38" rx="19" fill="#de9a52" fill-opacity=".12" stroke="#e8b16f" stroke-opacity=".48"/>
-    <text x="78" y="79" fill="#f7c17b" font-size="18" font-weight="700" letter-spacing="1.3">THE MAHENDRAGIRI RUN</text>
-    <text x="58" y="170" fill="#f5f3e7" font-size="68" font-weight="800" letter-spacing="2">GHATI DRIVE</text>
-    <text x="62" y="212" fill="#cfdbd0" font-size="24">One road. Six landscapes. Your own line through the mountains.</text>
+  <!-- Seven route markers with independent, restrained pulses -->
+  <g filter="url(#smallGlow)">
+    <g><circle cx="108" cy="660" r="15" fill="#e9a967" fill-opacity=".16"><animate attributeName="r" values="10;23;10" dur="3.2s" repeatCount="indefinite"/></circle><circle cx="108" cy="660" r="5.5" fill="#ffe0ad"/></g>
+    <g><circle cx="393" cy="635" r="12" fill="#e9a967" fill-opacity=".14"><animate attributeName="r" values="8;18;8" dur="3.8s" begin=".4s" repeatCount="indefinite"/></circle><circle cx="393" cy="635" r="4" fill="#ddc8a1"/></g>
+    <g><circle cx="526" cy="520" r="12" fill="#e9a967" fill-opacity=".14"><animate attributeName="r" values="8;18;8" dur="4s" begin=".8s" repeatCount="indefinite"/></circle><circle cx="526" cy="520" r="4" fill="#ddc8a1"/></g>
+    <g><circle cx="790" cy="448" r="12" fill="#e9a967" fill-opacity=".14"><animate attributeName="r" values="8;18;8" dur="4.2s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="790" cy="448" r="4" fill="#ddc8a1"/></g>
+    <g><circle cx="1058" cy="362" r="12" fill="#e9a967" fill-opacity=".14"><animate attributeName="r" values="8;18;8" dur="4s" begin="1.6s" repeatCount="indefinite"/></circle><circle cx="1058" cy="362" r="4" fill="#ddc8a1"/></g>
+    <g><circle cx="1338" cy="292" r="12" fill="#e9a967" fill-opacity=".14"><animate attributeName="r" values="8;18;8" dur="3.8s" begin="2s" repeatCount="indefinite"/></circle><circle cx="1338" cy="292" r="4" fill="#ddc8a1"/></g>
+    <g><circle cx="1492" cy="267" r="16" fill="#e9a967" fill-opacity=".18"><animate attributeName="r" values="10;24;10" dur="3.4s" begin=".6s" repeatCount="indefinite"/></circle><circle cx="1492" cy="267" r="5.5" fill="#ffe0ad"/></g>
+  </g>
 
+  <!-- Moving vehicle: top-down silhouette follows the route tangent -->
+  <g filter="url(#softGlow)">
     <g>
-      <rect x="900" y="62" width="146" height="82" rx="13" fill="#0e1c1b" fill-opacity=".88" stroke="#bac7b6" stroke-opacity=".23"/>
-      <rect x="1060" y="62" width="146" height="82" rx="13" fill="#0e1c1b" fill-opacity=".88" stroke="#bac7b6" stroke-opacity=".23"/>
-      <rect x="1220" y="62" width="146" height="82" rx="13" fill="#0e1c1b" fill-opacity=".88" stroke="#bac7b6" stroke-opacity=".23"/>
-      <g fill="#f5c27e" font-size="26" font-weight="700">
-        <text x="916" y="101">24 KM</text><text x="1076" y="101">06</text><text x="1236" y="101">03</text>
+      <animateMotion dur="18s" repeatCount="indefinite" rotate="auto">
+        <mpath xlink:href="#route"/>
+      </animateMotion>
+      <g transform="translate(-28 -14)">
+        <path d="M8 5Q11 1 18 1H39Q46 1 49 7L53 14 49 21Q46 27 39 27H18Q11 27 8 23L4 14Z" fill="#050b0b" opacity=".72" transform="translate(0 2)"/>
+        <path d="M9 5Q12 1 19 1H39Q45 1 48 7L51 14 48 21Q45 26 39 26H19Q12 26 9 22L6 14Z" fill="url(#carBody)" stroke="#ffe1b7" stroke-width="1.2"/>
+        <path d="M17 4H39Q42 4 44 8L46 12H12L14 8Q15 5 17 4Z" fill="#263a38" stroke="#9eb1a3" stroke-opacity=".6" stroke-width=".8"/>
+        <path d="M12 15H46L43 21Q41 23 38 23H20Q16 23 14 20Z" fill="#182a2a" stroke="#9eb1a3" stroke-opacity=".35" stroke-width=".8"/>
+        <path d="M4 7H9V12H4ZM4 17H9V22H4ZM48 7H53V12H48ZM48 17H53V22H48Z" fill="#080d0d"/>
+        <path d="M48 8 54 9 55 12 49 12ZM48 17 55 16 54 19 48 20Z" fill="#fff0d5" filter="url(#smallGlow)"/>
+        <path d="M7 10 10 10M7 18 10 18" stroke="#e56f50" stroke-width="2"/>
+        <path d="M27 4V23" stroke="#f9d4a0" stroke-opacity=".3"/>
       </g>
-      <g fill="#b9cabb" font-size="12" letter-spacing=".9">
-        <text x="916" y="126">CONTINUOUS ROUTE</text><text x="1076" y="126">REGIONS</text><text x="1236" y="126">CARS</text>
-      </g>
-    </g>
-
-    <g filter="url(#glow)">
-      <circle r="18" fill="#ed9b50" fill-opacity=".2">
-        <animateMotion dur="9s" repeatCount="indefinite" path="M82 520 C112 500 136 476 162 468 S211 485 242 484 S300 427 330 410 S394 444 420 444 S480 380 512 370 S580 394 610 394 S670 328 700 320 S772 348 802 348 S869 280 898 276 S972 295 1000 295 S1076 225 1106 220 S1180 245 1210 245 S1310 185 1350 176"/>
-        <animate attributeName="r" values="16;22;16" dur="1.5s" repeatCount="indefinite"/>
-      </circle>
-      <circle r="6" fill="#fff0cf">
-        <animateMotion dur="9s" repeatCount="indefinite" path="M82 520 C112 500 136 476 162 468 S211 485 242 484 S300 427 330 410 S394 444 420 444 S480 380 512 370 S580 394 610 394 S670 328 700 320 S772 348 802 348 S869 280 898 276 S972 295 1000 295 S1076 225 1106 220 S1180 245 1210 245 S1310 185 1350 176"/>
-      </circle>
     </g>
   </g>
 
-  <g stroke="#d6dfd2" stroke-opacity=".45" fill="none">
-    <path d="M60 652H1380"/>
-  </g>
+  <!-- Main identity and route metrics -->
   <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="66" width="340" height="52" rx="26" fill="#d99651" fill-opacity=".12" stroke="#e8b16f" stroke-opacity=".48"/>
+    <circle cx="105" cy="92" r="4" fill="#f1b978"/>
+    <text x="124" y="99" fill="#f7c17b" font-size="18" font-weight="700" letter-spacing="1.25">THE MAHENDRAGIRI RUN</text>
+
+    <text x="80" y="208" fill="#f5f3e7" font-size="82" font-weight="800" letter-spacing="1.5">GHATI DRIVE</text>
+    <text x="84" y="252" fill="#d0ddd2" font-size="25" letter-spacing=".15">A cinematic drive inspired by India's Eastern Ghats.</text>
+    <text x="84" y="294" fill="#93a99b" font-size="14" font-weight="700" letter-spacing="2.1">ODISHA, INDIA  /  ONE CONTINUOUS 24 KM JOURNEY</text>
+
     <g>
-      <circle cx="81" cy="652" r="6" fill="#efb879"/><circle cx="284" cy="652" r="6" fill="#b9cabb"/><circle cx="480" cy="652" r="6" fill="#b9cabb"/><circle cx="680" cy="652" r="6" fill="#b9cabb"/><circle cx="880" cy="652" r="6" fill="#b9cabb"/><circle cx="1082" cy="652" r="6" fill="#b9cabb"/><circle cx="1286" cy="652" r="6" fill="#b9cabb"/>
+      <rect x="974" y="70" width="176" height="104" rx="15" fill="#0b1717" fill-opacity=".82" stroke="#c0cbb8" stroke-opacity=".22"/>
+      <rect x="1164" y="70" width="176" height="104" rx="15" fill="#0b1717" fill-opacity=".82" stroke="#c0cbb8" stroke-opacity=".22"/>
+      <rect x="1354" y="70" width="176" height="104" rx="15" fill="#0b1717" fill-opacity=".82" stroke="#c0cbb8" stroke-opacity=".22"/>
+      <g fill="#f4c17e" font-size="34" font-weight="700">
+        <text x="996" y="119">24 KM</text>
+        <text x="1186" y="119">06</text>
+        <text x="1376" y="119">03</text>
+      </g>
+      <g fill="#b8c9bb" font-size="13" letter-spacing="1.2">
+        <text x="996" y="148">CONTINUOUS ROUTE</text>
+        <text x="1186" y="148">LANDSCAPES</text>
+        <text x="1376" y="148">CARS</text>
+      </g>
     </g>
-    <g fill="#f3bd7b" font-size="14" font-weight="700">
-      <text x="75" y="687">00</text><text x="278" y="687">04</text><text x="474" y="687">08</text><text x="674" y="687">12</text><text x="874" y="687">16</text><text x="1075" y="687">20</text><text x="1280" y="687">24</text>
+  </g>
+
+  <!-- Distance scale and route sequence -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M80 790H1520" stroke="#b8c8ba" stroke-opacity=".32" stroke-width="1.5"/>
+    <path d="M80 790H1520" stroke="#e0ad70" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="2 14"/>
+    <g>
+      <circle cx="108" cy="790" r="7" fill="#efb879" stroke="#ffe0ad" stroke-width="1.5"/>
+      <circle cx="340" cy="790" r="5.5" fill="#b9cabb"/>
+      <circle cx="576" cy="790" r="5.5" fill="#b9cabb"/>
+      <circle cx="810" cy="790" r="5.5" fill="#b9cabb"/>
+      <circle cx="1044" cy="790" r="5.5" fill="#b9cabb"/>
+      <circle cx="1280" cy="790" r="5.5" fill="#b9cabb"/>
+      <circle cx="1492" cy="790" r="7" fill="#efb879" stroke="#ffe0ad" stroke-width="1.5"/>
     </g>
-    <g fill="#eef0e3" font-size="14" font-weight="700">
-      <text x="75" y="713">CHITRADHARA</text><text x="278" y="713">SALVAN</text><text x="474" y="713">KALINGA</text><text x="674" y="713">NIYAMGIRI</text><text x="874" y="713">DEOMALI</text><text x="1075" y="713">NEELACHAL</text><text x="1280" y="713">UDAYA</text>
+    <g fill="#f3bd7b" font-size="16" font-weight="700">
+      <text x="98" y="829">00</text><text x="330" y="829">04</text><text x="566" y="829">08</text><text x="800" y="829">12</text><text x="1034" y="829">16</text><text x="1270" y="829">20</text><text x="1480" y="829">24</text>
     </g>
-    <g fill="#aabcae" font-size="13">
-      <text x="75" y="737">LAKE</text><text x="278" y="737">FOREST</text><text x="474" y="737">GRAM</text><text x="674" y="737">VALLEY</text><text x="874" y="737">PASS</text><text x="1075" y="737">COAST</text><text x="1280" y="737">POINT</text>
+    <g fill="#eef0e3" font-size="15" font-weight="700" letter-spacing=".4">
+      <text x="80" y="859">CHITRADHARA</text>
+      <text x="312" y="859">SALVAN</text>
+      <text x="548" y="859">KALINGA</text>
+      <text x="782" y="859">NIYAMGIRI</text>
+      <text x="1016" y="859">DEOMALI</text>
+      <text x="1252" y="859">NEELACHAL</text>
+      <text x="1442" y="859">UDAYA</text>
     </g>
-    <text x="60" y="777" fill="#b5c4b7" font-size="16" font-weight="700" letter-spacing="1.2">FREE DRIVE  /  GHOST TIME TRIAL  /  SIX-CAR ROAD RACE</text>
-    <text x="1200" y="777" fill="#91a497" font-size="12" letter-spacing="1">SCHEMATIC ROUTE</text>
+    <g fill="#9fb3a6" font-size="13" letter-spacing=".8">
+      <text x="80" y="882">LAKE</text>
+      <text x="312" y="882">FOREST</text>
+      <text x="548" y="882">GRAM</text>
+      <text x="782" y="882">VALLEY</text>
+      <text x="1016" y="882">PASS</text>
+      <text x="1252" y="882">COAST</text>
+      <text x="1442" y="882">POINT</text>
+    </g>
+    <text x="80" y="930" fill="#b8c8ba" font-size="15" font-weight="700" letter-spacing="1.45">FREE DRIVE  /  GHOST TIME TRIAL  /  SIX-CAR ROAD RACE</text>
+    <text x="1520" y="930" fill="#91a497" font-size="12" text-anchor="end" letter-spacing="1.4">AN IMAGINED ROUTE  ·  EASTERN GHATS, INDIA</text>
   </g>
 </svg>
